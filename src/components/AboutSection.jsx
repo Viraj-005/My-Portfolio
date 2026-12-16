@@ -21,9 +21,9 @@ const timeline = [
 ];
 
 const specializations = [
+  { title: 'AI/ML Systems', description: 'Applying machine learning to data, predictions, and AI-powered applications.', detail: 'Machine learning / Applied AI' },
   { title: 'Backend Engineering', description: 'APIs, authentication, and database integrations that support complex business operations.', detail: 'APIs / Authentication / Databases' },
   { title: 'Enterprise Automation', description: 'Turning manual calculations and approval workflows into dependable internal systems.', detail: 'Incentives / Commissions / Workflows' },
-  { title: 'AI/ML Systems', description: 'Applying machine learning to data, predictions, and AI-powered applications.', detail: 'Machine learning / Applied AI' },
   { title: 'Full-Stack Development', description: 'Connecting responsive interfaces with the services and data behind them.', detail: 'Interfaces / Services / Integration' },
 ];
 
@@ -35,7 +35,7 @@ export const AboutSection = () => {
       <div className="container">
         <SectionHeading
           title="Behind the systems"
-          lead="Software engineer working across backend systems and applied machine learning."
+          lead="AI software engineer working across backend systems and applied machine learning."
         />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
@@ -45,7 +45,7 @@ export const AboutSection = () => {
 
             <div className="prose-body space-y-4">
               <p>
-                I'm a software engineer specialising in backend systems, AI-driven
+                I'm an AI software engineer specialising in backend systems, AI-driven
                 solutions, and enterprise automation. I currently work with Sri Lanka
                 Telecom while building independent software products.
               </p>
@@ -70,7 +70,7 @@ export const AboutSection = () => {
                 <Briefcase className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <div>
                   <dt className="label-mono">role</dt>
-                  <dd className="text-sm font-medium">Software Engineer</dd>
+                  <dd className="text-sm font-medium">AI Software Engineer</dd>
                 </div>
               </div>
             </dl>

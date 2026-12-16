@@ -33,7 +33,7 @@ export const Footer = () => {
               viraj<span className="text-primary">.</span>
             </a>
             <p className="prose-body mt-3 max-w-xs text-sm">
-              Software engineer building backend systems, enterprise automation,
+              AI software engineer building backend systems, enterprise automation,
               and AI-powered applications.
             </p>
 

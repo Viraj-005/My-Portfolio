@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import resume from '@/assets/Viraj_Induruwa_Resume.pdf';
 import WinterLandscape from './WinterLandscape';
+import nightSky from '@/assets/night.webp';
 import './winter.css';
 
 import SystemScene from './SystemScene';
@@ -79,18 +80,33 @@ export const HeroSection = () => {
   }, [winterSeason, loaded, ready, reduced, paused, moving, travel]);
 
   return <section id="hero" ref={root} className="opening" data-world={world} data-travel={moving} data-still={paused || reduced}>
-    <div className="winter-view" aria-hidden="true">
-      <WinterLandscape studio={world === 'studio' && !moving} active={world === 'winter' && !moving} still={paused || reduced}
-        onLoad={() => setLoaded(true)}
-        onError={() => { setFailed(true); travel('studio', true); }} />
+    <div className="hero-stage">
+      <svg className="mobile-sky" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="winter-sky" width="100%" height="100%" viewBox="0 0 1080 1040" preserveAspectRatio="xMidYMax slice">
+            {[0,1,2,3,4].map(row => (
+              <svg key={row} y={row*208} width="1080" height="208" overflow="hidden">
+                <image href={nightSky} width="1586" height="992" x={-180-(row*73)%160}
+                  transform={row%2 ? 'translate(1080 0) scale(-1 1)' : undefined} />
+              </svg>
+            ))}
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#winter-sky)" />
+      </svg>
+      <div className="winter-view" aria-hidden="true">
+        <WinterLandscape studio={world === 'studio' && !moving} active={world === 'winter' && !moving} still={paused || reduced}
+          onLoad={() => setLoaded(true)}
+          onError={() => { setFailed(true); travel('studio', true); }} />
+      </div>
+      {!paused && !reduced && (moving || world === 'winter') &&
+        <Snow hero={root} />}
+      <SystemScene progress={progress} paused={paused} onReady={() => setReady(true)} />
     </div>
-    {!paused && !reduced && (moving || world === 'winter') &&
-      <Snow hero={root} />}
-    <SystemScene progress={progress} paused={paused} onReady={() => setReady(true)} />
-    <div className="opening-top"><span>Independent software engineer</span><span>Sri Lanka / Available worldwide</span></div>
+    <div className="opening-top"><span>Independent AI software engineer</span><span>Sri Lanka / Available worldwide</span></div>
     <div className="opening-copy">
       <p>I make complex systems<br/>work for <em>people<span className="name-period">.</span></em></p>
-      <span>Backend engineering, enterprise<br/> automation &amp; applied AI.</span>
+      <span>Applied AI, backend engineering<br/> &amp; enterprise automation.</span>
       <div className="hero-actions">
         <a href="#projects" className="opening-link">Explore selected work <ArrowDownRight size={18}/></a>
         <a className="opening-link winter-cv" href={resume} download="Viraj_Induruwa_Resume.pdf">Download CV <ArrowUpRight size={16}/></a>

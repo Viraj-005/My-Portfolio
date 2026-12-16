@@ -34,7 +34,7 @@ export const PortraitStage = memo(function PortraitStage() {
         <div className="portrait-frame">
           <div className="portrait-topline"><span>VI / PERSONAL PORTFOLIO</span><span>01</span></div>
           <img src={profileImage} alt="Viraj Induruwa" width={520} height={620} fetchPriority="high" />
-          <div className="portrait-caption"><span>Viraj Induruwa</span><span>Software Engineer</span></div>
+          <div className="portrait-caption"><span>Viraj Induruwa</span><span>AI Software Engineer</span></div>
         </div>
         <div className="floating-note note-code" aria-hidden="true"><span className="text-primary">&lt;/&gt;</span><span>Built with purpose.<br /><strong>Designed to work.</strong></span></div>
         <div className="floating-note note-location"><span className="status-dot" />Based in Sri Lanka</div>
