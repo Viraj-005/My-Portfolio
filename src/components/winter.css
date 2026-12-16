@@ -46,18 +46,31 @@
 }
 .mobile-sky { display:none; }
 @media(max-width:767px) {
-  .dark .mobile-sky {
+  .dark .mobile-sky,:root:not(.dark) .hero-stage::before {
     display:block;
     position:absolute;
     left:-20px;
     width:calc(100% + 40px);
-    height:max(435px,96vw);
     bottom:76%;
     z-index:-3;
     pointer-events:none;
+    opacity:var(--portal,0);
+  }
+  .dark .mobile-sky {
+    height:max(435px,96vw);
     background:#09090b;
     mask-image:linear-gradient(#000 86%,transparent);
-    opacity:var(--portal,0);
+  }
+  :root:not(.dark) .hero-stage::before {
+    content:'';
+    height:max(540px,110vw);
+    background:
+      linear-gradient(#17141ad9, #31231dbd 80%, transparent 95%),
+      url('../assets/dawn.webp') 35% top / 130% 480% no-repeat;
+    mask-image:linear-gradient(#000 94%,transparent);
+  }
+  :root:not(.dark) .opening[data-world=winter] :is(.opening-top,.opening-copy > span) {
+    color:#fff8ed;
   }
   .opening-top,.opening-copy { position:relative; z-index:1; }
   .hero-stage {
