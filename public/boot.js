@@ -4,7 +4,7 @@
           if (stored === 'dark') {
             document.documentElement.classList.add('dark');
           }
-        } catch (e) {
+        } catch {
           /* private mode or storage disabled, fall through to light */
         }
 
@@ -13,7 +13,7 @@
           if ('IntersectionObserver' in window && !reduced) {
             document.documentElement.classList.add('js-motion');
           }
-        } catch (e) {
+        } catch {
           /* leave content visible */
         }
       })();
