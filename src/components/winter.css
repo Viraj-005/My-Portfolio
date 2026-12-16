@@ -64,13 +64,20 @@
   :root:not(.dark) .hero-stage::before {
     content:'';
     height:max(540px,110vw);
-    background:
-      linear-gradient(#17141ad9, #31231dbd 80%, transparent 95%),
-      url('../assets/dawn.webp') 35% top / 130% 480% no-repeat;
-    mask-image:linear-gradient(#000 94%,transparent);
+    /* Keep the crop above the mountains and left of the treetop. */
+    background:url('../assets/dawn.webp') 75% top / 320% 490% no-repeat;
+    mask-image:linear-gradient(#000 97%,transparent);
   }
-  :root:not(.dark) .opening[data-world=winter] :is(.opening-top,.opening-copy > span) {
-    color:#fff8ed;
+  :root:not(.dark) .opening[data-world=winter] :is(.opening-top,.opening-copy,.opening-copy > span),
+  :root:not(.dark):has(.opening[data-world=winter]) .site-header.at-top :is(.brand-wordmark,[aria-controls="mobile-menu"]) {
+    color:#241e1a;
+    text-shadow:none;
+  }
+  :root:not(.dark) .opening[data-world=winter] .opening-link {
+    border-color:currentColor;
+  }
+  :root:not(.dark) .opening[data-world=winter] .opening-link:hover {
+    color:#702d16;
   }
   .opening-top,.opening-copy { position:relative; z-index:1; }
   .hero-stage {
